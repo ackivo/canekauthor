@@ -23,7 +23,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     /* Keep anchor targets and focused fields clear of the sticky header. */
-    scroll-padding-top: 12.5rem;
+    scroll-padding-top: 9.5rem;
 
     @media (width >= 48rem) {
       scroll-padding-top: 7.5rem;
