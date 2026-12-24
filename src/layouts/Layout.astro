@@ -42,27 +42,25 @@ const year = new Date().getFullYear();
     <header class="sticky top-0 z-40 bg-paper">
       <div class="border-b border-line mx-auto max-w-6xl ">
         <div
-          class="grid gap-x-4 gap-y-1 py-1.5 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10 px-6 lg:px-10"
+          class="grid gap-x-4 py-1 lg:py-1.5 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-10 px-6 lg:px-10"
         >
-          <div class="flex flex-wrap items-baseline gap-x-5 gap-y-1 justify-self-start">
-          <a href={url('/')} class="inline-flex min-h-11 items-center py-2 leading-none text-[1.0625rem] font-bold tracking-[0.12em] uppercase">{site.author}</a>
-          <a href={url('/about')} aria-current={path.replace(/\/$/, '') === url('/about') ? 'page' : undefined} class:list={['inline-flex min-h-11 items-center px-1 py-2 leading-none whitespace-nowrap text-[0.9375rem] underline-offset-[6px] decoration-[1.5px] hover:underline', path.replace(/\/$/, '') === url('/about') && 'underline']}>About</a>
-        </div>
+          <a href={url('/')} class="inline-flex min-h-8 items-center justify-self-start py-1 lg:min-h-11 leading-none text-[1.0625rem] font-bold tracking-[0.12em] uppercase">{site.author}</a>
           <nav aria-label="Main">
-            <ul class="flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] sm:gap-x-6 md:justify-end">
+            <ul class="-mx-1 flex flex-wrap justify-center gap-x-2 text-[0.9375rem] min-[36rem]:gap-x-3 sm:gap-x-4 lg:justify-end">
               {
-                nav.map((item) => {
+                nav.map((item, i) => {
                   const href = url(item.href);
                   const current = !item.href.includes('#') && href.replace(/(.)\/$/, '$1') === path;
                   const lead = item.label === 'Read Free';
                   return (
+                    <>
                     <li>
                       <a
                         href={href}
                         data-goatcounter-click={item.label === 'Read Free' ? 'read-free' : item.label === 'Buy a Copy' ? 'buy' : undefined}
                         aria-current={current ? 'page' : undefined}
                         class:list={[
-                          'inline-flex min-h-11 items-center px-1 py-2 leading-none whitespace-nowrap underline-offset-[6px] decoration-[1.5px] hover:underline',
+                          'inline-flex min-h-8 items-center px-1 py-1 lg:min-h-11 leading-none whitespace-nowrap underline-offset-[6px] decoration-[1.5px] hover:underline',
                           lead ? 'text-rust' : 'text-ink',
                           current && 'underline',
                         ]}
@@ -70,6 +68,12 @@ const year = new Date().getFullYear();
                         {item.label}
                       </a>
                     </li>
+                    {i === 2 && (
+                      // Forces rows of 3 + 3 on phones instead of a 4 + 2 or 5 + 1 split.
+                      // Hidden from 36rem up, where all 6 items fit on one row.
+                      <li aria-hidden="true" class="basis-full min-[36rem]:hidden" />
+                    )}
+                    </>
                   );
                 })
               }
