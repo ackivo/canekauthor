@@ -39,30 +39,48 @@ const year = new Date().getFullYear();
       >Skip to content</a
     >
 
-    <header class="sticky top-0 z-40 bg-paper">
-      <div class="border-b border-line mx-auto max-w-6xl ">
+    <header class="group sticky top-0 z-40 bg-paper">
+      <div class="relative border-b border-line mx-auto max-w-6xl ">
         <div
-          class="grid gap-x-4 gap-y-1 py-1.5 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-10 px-6 lg:px-10"
+          class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1.5 lg:flex-nowrap lg:gap-10 px-6 lg:px-10"
         >
-          <div class="flex flex-wrap items-baseline gap-x-5 gap-y-1 justify-self-start">
+          <div class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
           <a href={url('/')} class="inline-flex min-h-11 items-center py-2 leading-none text-[1.0625rem] font-bold tracking-[0.12em] uppercase">{site.author}</a>
-          <a href={url('/about')} aria-current={path.replace(/\/$/, '') === url('/about') ? 'page' : undefined} class:list={['inline-flex min-h-11 items-center px-1 py-2 leading-none whitespace-nowrap text-[0.9375rem] underline-offset-[6px] decoration-[1.5px] hover:underline', path.replace(/\/$/, '') === url('/about') && 'underline']}>About</a>
+          <a href={url('/about')} aria-current={path.replace(/\/$/, '') === url('/about') ? 'page' : undefined} class:list={['hidden lg:inline-flex min-h-11 items-center px-1 py-2 leading-none whitespace-nowrap text-[0.9375rem] underline-offset-[6px] decoration-[1.5px] hover:underline', path.replace(/\/$/, '') === url('/about') && 'underline']}>About</a>
         </div>
-          <nav aria-label="Main">
-            <ul class="flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] sm:gap-x-6 md:justify-end">
+          <button
+            type="button"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            aria-label="Menu"
+            class="-mr-2.5 inline-flex size-11 cursor-pointer items-center justify-center lg:hidden noscript:hidden"
+          >
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path class="group-data-open:hidden" d="M3 6h18M3 12h18M3 18h18" />
+              <path class="hidden group-data-open:inline" d="M5 5l14 14M19 5L5 19" />
+            </svg>
+          </button>
+          {/* Below lg the links sit in a panel under the header. Without JavaScript they stay visible. */}
+          <nav
+            id="main-nav"
+            aria-label="Main"
+            class="max-lg:hidden max-lg:noscript:block max-lg:group-data-open:absolute max-lg:group-data-open:inset-x-0 max-lg:group-data-open:top-full max-lg:group-data-open:block max-lg:group-data-open:max-h-[calc(100dvh-3.5rem)] max-lg:group-data-open:overflow-y-auto max-lg:group-data-open:border-b max-lg:group-data-open:border-line max-lg:group-data-open:bg-paper max-lg:group-data-open:px-5 max-lg:group-data-open:py-3"
+          >
+            <ul class="flex flex-col text-[0.9375rem] max-lg:noscript:flex-row max-lg:noscript:flex-wrap max-lg:noscript:gap-x-5 lg:flex-row lg:justify-end lg:gap-x-6">
               {
-                nav.map((item) => {
+                [...nav, { label: 'About', href: '/about' }].map((item) => {
                   const href = url(item.href);
                   const current = !item.href.includes('#') && href.replace(/(.)\/$/, '$1') === path;
                   const lead = item.label === 'Digital (Free)';
                   return (
-                    <li>
+                    <li class:list={[item.label === 'About' && 'lg:hidden']}>
                       <a
                         href={href}
                         data-goatcounter-click={item.label === 'Digital (Free)' ? 'read-free' : item.label === 'Books (for Sale)' ? 'buy' : undefined}
                         aria-current={current ? 'page' : undefined}
                         class:list={[
-                          'inline-flex min-h-11 items-center px-1 py-2 leading-none whitespace-nowrap underline-offset-[6px] decoration-[1.5px] hover:underline',
+                          'flex min-h-11 items-center px-1 py-2 leading-none whitespace-nowrap underline-offset-[6px] decoration-[1.5px] hover:underline',
                           lead ? 'text-rust' : 'text-ink',
                           current && 'underline',
                         ]}
@@ -105,6 +123,36 @@ const year = new Date().getFullYear();
       };
       addEventListener('hashchange', markSubscribe);
       markSubscribe();
+    </script>
+    <script>
+      const header = document.querySelector<HTMLElement>('body > header')!;
+      const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
+
+      const setOpen = (open: boolean) => {
+        header.toggleAttribute('data-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+
+      toggle.addEventListener('click', () => setOpen(!header.hasAttribute('data-open')));
+
+      // Same-page links such as Subscribe do not reload, so close the menu here.
+      header.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) setOpen(false);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!header.contains(event.target as Node)) setOpen(false);
+      });
+
+      header.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget as Node)) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !header.hasAttribute('data-open')) return;
+        setOpen(false);
+        toggle.focus();
+      });
     </script>
   </body>
 </html>
