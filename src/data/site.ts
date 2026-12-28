@@ -18,6 +18,7 @@ export const nav = [
   { label: 'Digital (Free)', href: '/read' },
   { label: 'Books (for Sale)', href: '/buy' },
   { label: 'Share and Create', href: '/license' },
+  { label: 'About', href: '/about' },
   { label: 'Writing Updates', href: '/#newsletter' },
 ];
 
