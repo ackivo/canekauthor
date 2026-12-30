@@ -9,7 +9,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
 
 <Layout
   title={`About — ${site.author}`}
-  description={`About the author, including quarterly charity totals and receipts for ${site.title}. Everything beyond per-copy costs goes to children’s literacy in rural Peru.`}
+  description="About the author, including quarterly charity totals and receipts for Discovering Wonder. For the first year from launch, net profits from book sales go to Fe y Alegria to support better education for children in the remote Andes.". Everything beyond per-copy costs goes to children’s literacy in rural Peru.`}
 >
   <div class="mx-auto max-w-6xl px-6 lg:px-10">
     <section
@@ -57,6 +57,7 @@ const linkClass = 'text-ink underline decoration-[1.5px] underline-offset-4 hove
     >
       <h2 id="pledge-heading" class="font-serif text-[2.25rem] leading-tight font-bold">My Pledge</h2>
       <p class="max-w-[60ch] text-lg leading-relaxed text-muted">{pledge}</p>
+        <p class="mt-3 text-sm"><a href={url('/about/#ledger')} class={linkClass}>What counts as net profits</a></p>
         <p class="mt-3 text-sm"><a href={url('/about/#ledger')} class={linkClass}>What counts as net profits</a></p>
     </section>
   </div>
