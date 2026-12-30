@@ -3,7 +3,7 @@
 export const site = {
   author: 'Canek Acosta',
   title: 'Discovering Wonder',
-  genre: 'Archaeological adventure',
+  genre: 'Archaeological Adventure',
   values: 'Hope, integrity, values.',
   license: 'CC BY-NC-ND',
   licenseName: 'Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International',
@@ -15,11 +15,11 @@ export const site = {
 export const coverAlt = `Cover of ${site.title}, a novel by ${site.author}: burgundy and gold antique-style cover with Andean artifacts in a circular medallion.`;
 
 export const nav = [
-  { label: 'TLDR', href: '/' },
-  { label: 'Read Free', href: '/read' },
-  { label: 'Buy a Copy', href: '/buy' },
+  { label: 'Discovering Wonder', href: '/' },
+  { label: 'Digital (Free)', href: '/read' },
+  { label: 'Books (for Sale)', href: '/buy' },
   { label: 'Share and Create', href: '/license' },
-  { label: 'Subscribe', href: '/#newsletter' },
+  { label: 'Writing Updates', href: '/#newsletter' },
 ];
 
 // Free edition files. Leave `href` empty until the asset exists: the button
@@ -43,7 +43,7 @@ export const downloadInfo = {
 // the button renders disabled with a "coming soon" tooltip.
 export const support = {
   payWhatYouWantHref: '',
-  globalGivingHref: '',
+  charityHref: '',
 };
 
 // Print editions. Leave an `href` empty until that checkout exists: the button
@@ -71,7 +71,7 @@ export const printEditions = [
 ];
 
 export const editions = [
-  { label: 'Free digital', price: '$0', lines: ['EPUB + PDF', 'Share it with anyone'] },
+  { label: 'Digital (Free)', price: '$0', lines: ['EPUB + PDF', 'Share it with anyone'] },
   ...printEditions.map((e) => ({
     label: e.format,
     price: e.price,
@@ -85,7 +85,7 @@ export const pledge = `I’m donating all profits from the first year to [PLACEH
 
 // Charity ledger, one entry per quarter, newest first. Leave empty until the
 // first quarter closes: the table shows placeholder rows. `receiptHref` links
-// the GlobalGiving receipt (e.g. '/files/receipts/2027-q1.pdf' in public/files/).
+// the charity receipt (e.g. '/files/receipts/2027-q1.pdf' in public/files/).
 export const ledger: {
   quarter: string;
   copies: string;

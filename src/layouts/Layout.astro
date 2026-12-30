@@ -54,12 +54,12 @@ const year = new Date().getFullYear();
                 nav.map((item) => {
                   const href = url(item.href);
                   const current = !item.href.includes('#') && href.replace(/(.)\/$/, '$1') === path;
-                  const lead = item.label === 'Read Free';
+                  const lead = item.label === 'Digital (Free)';
                   return (
                     <li>
                       <a
                         href={href}
-                        data-goatcounter-click={item.label === 'Read Free' ? 'read-free' : item.label === 'Buy a Copy' ? 'buy' : undefined}
+                        data-goatcounter-click={item.label === 'Digital (Free)' ? 'read-free' : item.label === 'Books (for Sale)' ? 'buy' : undefined}
                         aria-current={current ? 'page' : undefined}
                         class:list={[
                           'inline-flex min-h-11 items-center px-1 py-2 leading-none whitespace-nowrap underline-offset-[6px] decoration-[1.5px] hover:underline',
