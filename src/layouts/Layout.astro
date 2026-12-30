@@ -97,14 +97,14 @@ const year = new Date().getFullYear();
       </div>
     </footer>
   <script is:inline>
-      const markSubscribe = () => {
+      const markWriting Updates = () => {
         const link = document.querySelector('header nav a[href$="#newsletter"]');
         if (!link) return;
         if (location.hash === '#newsletter') link.setAttribute('aria-current', 'location');
         else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current');
       };
-      addEventListener('hashchange', markSubscribe);
-      markSubscribe();
+      addEventListener('hashchange', markWriting Updates);
+      markWriting Updates();
     </script>
   </body>
 </html>
