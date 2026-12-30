@@ -7,8 +7,8 @@ import cover from '../assets/cover.jpg';
 import sketch from '../assets/sketch-huamachuco.png';
 
 const steps = [
-  { title: 'Digital (Free)', text: 'Download, no email gate.', href: '/read' },
-  { title: 'Buy print', text: 'Paperback or hardcover. Signed gives a little more.', href: '/buy' },
+  { title: 'Digital (Free)', text: 'Download, no email gate. Share it with anyone.', href: '/read' },
+  { title: 'Books (for Sale)', text: 'Paperback or hardcover. Signed gives a little more.', href: '/buy' },
   { title: 'Share it', text: 'Send it to anyone you think might like it.', href: '/license' },
 ];
 ---
@@ -41,19 +41,21 @@ const steps = [
         </h1>
         <p class="mt-6 text-[1.375rem] leading-snug text-ink">{site.genre}.</p>
         <p class="mt-1 text-[1.375rem] leading-snug text-muted">{site.values}</p>
-        <p class="mt-5 text-[1.0625rem] text-muted">[Book summary — your words]</p>
+        <p class="mt-5 text-[1.0625rem] text-muted">Ricky Faber is a grieving high-school senior unexpectedly whisked away to Peru to fulfill his Grandma Isa’s dying wish of revealing the world’s next archaeological Wonder. Indecipherable clues in hand, he takes a leap of faith and sets to reclaim his grandma’s alleged discovery deep in the Andes. Will he and his new friends have what it takes to make history?</p>
+          <p class="mt-3 text-[1.0625rem] text-muted">The only way to find out is to read the book…</p>
         <p class="mt-4 leading-relaxed text-muted">Includes over a hundred public-domain sketches of the Andean world from <a href="https://archive.org/details/prouetbolivierci00unse" target="_blank" rel="noopener" class="underline decoration-[1.5px] underline-offset-4"><i>Pérou et Bolivie</i> by Charles Wiener (1880)</a>.</p>
 
         <div class="mt-9 flex flex-wrap gap-4">
-          <a href={url('/read')} data-goatcounter-click="read-free" class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">Read free</a>
-          <a href={url('/buy')} data-goatcounter-click="buy" class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Buy print</a>
+          <a href={url('/read')} data-goatcounter-click="read-free" class="btn btn-solid flex-1 sm:flex-none sm:min-w-[13rem]">Read for Free - Share for Free (Digital)</a>
+          <a href={url('/buy')} data-goatcounter-click="buy" class="btn btn-outline flex-1 sm:flex-none sm:min-w-[13rem]">Buy the Books</a>
         </div>
         <p class="mt-5 text-sm text-muted">
-          {['EPUB + PDF', 'Ungated', site.license].join(' · ')} · Ebook: free, or <a href={url('/read')} class="underline decoration-[1.5px] underline-offset-4">pay what you want</a>
+          {['EPUB + PDF', 'Ungated'].join(' · ')} · eBook: free, or <a href={url('/read')} class="underline decoration-[1.5px] underline-offset-4">pay what you want</a>
         </p>
         <div class="mt-7 border-l-4 border-rust bg-panel px-5 py-4">
-          <p class="label text-rust">Where the money goes</p>
+          <p class="label text-rust">My Pledge</p>
           <p class="mt-2 leading-relaxed">{pledge}</p>
+          <p class="mt-2 text-sm"><a href={url('/about/#ledger')} class="underline decoration-[1.5px] underline-offset-4">What counts as net profits</a></p>
         </div>
       </div>
     </section>
@@ -66,7 +68,7 @@ const steps = [
       <ul class="grid gap-5 sm:grid-cols-3 lg:gap-8">
         {
           editions.map((e) => (
-            <li><a href={e.label === 'Free digital' ? url('/read') : url('/buy/#' + e.label.toLowerCase())} class="block h-full rounded-md border border-line bg-panel px-7 py-7 transition hover:border-rust hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
+            <li><a href={e.label === 'Digital (Free)' ? url('/read') : url('/buy/#' + e.label.toLowerCase())} class="block h-full rounded-md border border-line bg-panel px-7 py-7 transition hover:border-rust hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
               <p class="label text-rust">{e.label}</p>
               <p class="tabular mt-3 font-serif text-[2.5rem] leading-none font-bold">{e.price}</p>
               <p class="mt-4 leading-relaxed text-muted">

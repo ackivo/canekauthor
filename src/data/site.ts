@@ -4,9 +4,8 @@ export const site = {
   author: 'Canek Acosta',
   title: 'Discovering Wonder',
   genre: 'Archaeological Adventure',
-  values: 'Hope, integrity, values.',
+  values: 'Genuinely hopeful, and hopefully moving.',
   license: 'CC BY-NC-ND',
-  licenseName: 'Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International',
   licenseUrl: 'https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en',
   // TODO: set to the newsletter provider's subscribe endpoint (Buttondown or Kit).
   newsletterAction: '',
@@ -75,13 +74,13 @@ export const editions = [
   ...printEditions.map((e) => ({
     label: e.format,
     price: e.price,
-    lines: ['I’m donating all profits from the first year', `Signed ${e.signedPrice} — gives a little more`],
+    lines: ['I’m donating net profits for the first year', `Signed ${e.signedPrice} — gives a little more`],
   })),
 ];
 
-export const pledgeShort = 'I’m donating all profits from the first year.';
+export const pledgeShort = 'For the first year, I’m donating all net profits from book sales to Fe y Alegria.';
 
-export const pledge = `I’m donating all profits from the first year to [PLACEHOLDER CHARITY]. I wrote this to be read, not to make money from it. Read it free. If you want to pay something, pay what feels right. Buy it in print if you like holding a book. A signed copy just gives a little more.`;
+export const pledge = 'For the first year of my book launch, I am donating all net profits from book sales to Fe y Alegria to support better education for children in the remote parts of the Andes. You can always read it for free, but you can help that happen by buying a physical copy. Anything for people to read my book. 😉';
 
 // Charity ledger, one entry per quarter, newest first. Leave empty until the
 // first quarter closes: the table shows placeholder rows. `receiptHref` links
