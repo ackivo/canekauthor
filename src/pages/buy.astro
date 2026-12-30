@@ -6,24 +6,24 @@ import { url } from '../lib/url';
 ---
 
 <Layout
-  title={`Buy a Copy — ${site.author}`}
-  description={`Buy ${site.title} by ${site.author} in paperback or hardcover, signed or unsigned.`}
+  title="Physical Books for Charity"
+  description="Available in paperback or hardcover. For the first year from launch, I will donate net profits from book sales to Fe y Alegria to support better education for children in the remote Andes."
 >
   <div class="mx-auto max-w-6xl px-6 lg:px-10">
     <section
       aria-labelledby="page-heading"
       class="grid gap-6 pt-16 sm:pt-20 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16 lg:pt-24"
     >
-      <p class="label text-rust md:pt-4">Print editions</p>
+      <p class="label text-rust md:pt-4">Books (for Sale)</p>
       <div class="max-w-[36rem]">
         <h1
           id="page-heading"
           class="font-serif text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.015em]"
         >
-          Buy a Copy
+          Physical Books for Charity
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-muted">
-          Paperback or hardcover, however you like to read. If you want one signed, I’ll send it myself — it gives a little more to charity.
+          Paperback or hardcover, however you like to read. For the first year from launch, I will donate net profits from book sales to Fe y Alegria to support better education for children in the remote Andes. If you want one signed, I’ll send it myself — it gives a little more.to charity.
         </p>
       </div>
     </section>
@@ -37,7 +37,7 @@ import { url } from '../lib/url';
               <h3 class="label text-rust">{e.format}</h3>
               <p class="tabular mt-3 font-serif text-[2.5rem] leading-none font-bold">{e.price}</p>
               <p class="mt-4 leading-relaxed text-muted">
-                I’m donating all profits from the first year<br />Signed <span class="tabular">{e.signedPrice}</span> — gives a little more
+                I’m donating net profits for the first year<br />Signed <span class="tabular">{e.signedPrice}</span> — gives a little more
                 <br />
                 {e.detail}
               </p>
@@ -58,11 +58,11 @@ import { url } from '../lib/url';
           <p class="mt-5 text-sm text-muted">
             Ordering opens soon.{' '}
             <a href={url('/#newsletter')} class="text-ink underline decoration-[1.5px] underline-offset-4">
-              Subscribe
+              Writing Updates
             </a>{' '}
             to hear when it does. Or{' '}
             <a href={url('/read')} class="text-ink underline decoration-[1.5px] underline-offset-4">
-              read it free
+              read for free
             </a>.
           </p>
         )
@@ -73,8 +73,9 @@ import { url } from '../lib/url';
       aria-labelledby="pledge-heading"
       class="mt-14 grid gap-6 border-t border-line pt-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] md:gap-16"
     >
-      <h2 id="pledge-heading" class="font-serif text-[2.25rem] leading-tight font-bold">Where the money goes</h2>
+      <h2 id="pledge-heading" class="font-serif text-[2.25rem] leading-tight font-bold">My Pledge</h2>
       <p class="max-w-[60ch] text-lg leading-relaxed text-muted">{pledge}</p>
+        <p class="mt-3 text-sm"><a href={url('/about/#ledger')} class="text-ink underline decoration-[1.5px] underline-offset-4">What counts as net profits</a></p>
     </section>
   </div>
 </Layout>
