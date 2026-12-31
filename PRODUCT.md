@@ -20,7 +20,7 @@ Author site for Canek Acosta's novel *Discovering Wonder*. It gives the book awa
 
 ## Positioning
 
-The book is free and ungated, licensed CC BY-NC-ND, and the author takes no personal profit beyond per-copy print, shipping, and fees for at least the first year. 100% beyond per-copy costs goes through GlobalGiving to children's literacy in rural Peru. Quarterly totals and receipts are published in a public ledger.
+The book is free and ungated, licensed CC BY-NC-ND, and the author takes no personal profit beyond per-copy print, shipping, and fees through 2028. 100% beyond per-copy costs goes through GlobalGiving to children's literacy in rural Peru. Quarterly totals and receipts are published in a public ledger.
 
 ## Operating Context
 
