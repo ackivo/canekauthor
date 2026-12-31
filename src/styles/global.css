@@ -146,6 +146,17 @@ body:has(#newsletter:target) header nav a[href$="#newsletter"] {
 #newsletter input[name="email_address"] {
   border: 2px solid #4b4238 !important;
 }
+/* Set by the Writing Updates script on phones. Static keeps the header's space in the page,
+   so nothing shifts; it just scrolls out of view. */
+header.unstuck {
+  position: static;
+}
+/* iOS Safari zooms the page when a focused field's text is under 16px; Kit sets 15px. */
+@media (pointer: coarse) {
+  #newsletter input[name="email_address"] {
+    font-size: 16px !important;
+  }
+}
 #newsletter .formkit-form input[type="email"]:focus,
 #newsletter .formkit-input:focus,
 #newsletter input[name="email_address"]:focus {

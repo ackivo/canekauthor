@@ -132,4 +132,72 @@ const steps = [
       </div>
     </section>
   </div>
+
+  <script>
+    // Writing Updates links put the cursor in the Kit form's email field.
+    const section = document.querySelector<HTMLElement>('#newsletter')!;
+    const emailField = () => section.querySelector<HTMLInputElement>('input[name="email_address"]');
+
+    // On phones, unstick the header and put the field near the top of the screen: clear of the
+    // on-screen keyboard whatever its height, so nothing has to move again once it opens.
+    // Elsewhere the whole form fits, so line up the section heading instead.
+    const touch = matchMedia('(pointer: coarse)');
+    const header = document.querySelector('header')!;
+    // The header sticks again once the visitor scrolls away from the form. Tying this to the
+    // field's focus instead would drop the header over the Subscribe button mid-tap.
+    const restoreHeader = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) return;
+      header.classList.remove('unstuck');
+      restoreHeader.disconnect();
+    });
+    const scrollToField = (field: HTMLElement) => {
+      if (!touch.matches) return section.scrollIntoView();
+      header.classList.add('unstuck');
+      scrollBy(0, field.getBoundingClientRect().top - innerHeight * 0.15);
+      restoreHeader.disconnect();
+      restoreHeader.observe(section);
+    };
+
+    // Scroll before focusing: Safari positions the keyboard from where the field is at focus.
+    const goToField = (field: HTMLElement) => {
+      scrollToField(field);
+      field.focus({ preventScroll: true });
+    };
+
+    // Kit injects its form asynchronously, so on arrival the field may not exist yet.
+    let observer: MutationObserver | undefined;
+    const focusWhenReady = () => {
+      observer?.disconnect();
+      if (location.hash !== '#newsletter') return;
+      const tryFocus = () => {
+        const field = emailField();
+        if (!field) return false;
+        // Leave focus alone if the visitor has already moved it elsewhere.
+        const active = document.activeElement;
+        if (!active || active === document.body || active.matches('a[href$="#newsletter"]')) {
+          goToField(field);
+        }
+        return true;
+      };
+      if (tryFocus()) return;
+      observer = new MutationObserver(() => {
+        if (tryFocus()) observer?.disconnect();
+      });
+      observer.observe(section, { childList: true, subtree: true });
+    };
+    addEventListener('hashchange', focusWhenReady);
+    focusWhenReady();
+
+    // Focus inside the click itself: iOS only opens the keyboard during a user gesture,
+    // and a repeat click on the current hash fires no hashchange.
+    document.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element) || !event.target.closest('a[href$="#newsletter"]')) return;
+      const field = emailField();
+      if (!field) return;
+      event.preventDefault();
+      location.hash = 'newsletter';
+      goToField(field);
+    });
+  </script>
 </Layout>
