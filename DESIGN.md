@@ -237,7 +237,8 @@ Character: a short numbered index, not cards.
 ### Navigation
 - Header row on the shared spine grid, closed by a 1px Hairline bottom rule, 20px vertical padding.
 - Wordmark: author name, sans 700, 1.0625rem, 0.12em tracking, uppercase.
-- Links: 0.9375rem sans, Ink; the lead link ("Read Free") is Rust. Hover underlines (1.5px, 6px offset). Three-column grid on mobile, wrapping row from `sm`.
+- Links: 0.9375rem sans, Ink; the lead link ("Read Free") is Rust. Hover underlines (1.5px, 6px offset). Single row from `lg`; below `lg`, a stacked list in a Paper panel under the header.
+- Below `lg`, a 44px hamburger button toggles the panel. Escape, an outside click, or following a link closes it. Without JavaScript the links stay visible and the button is hidden.
 - A skip link appears on focus as an Ink chip with Paper text.
 
 ### Footer
