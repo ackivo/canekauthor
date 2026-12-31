@@ -32,7 +32,7 @@
   <style
      id="style1">
     .small { display: none }
-    @media (max-width: 24px) {
+    @media (max-width: 24px) and (max-resolution: 1.5dppx) {
       .full { display: none }
       .small { display: inline }
     }
@@ -242,26 +242,22 @@
          id="use16" />
     </g>
   </g>
-  <!-- Simplified cut for 16px tabs, where the traced curls fill in -->
+  <!-- Simplified cut for 16px tabs on standard-density screens: same letterforms, minus the inner curls,
+       which blur together at that size. Hidden by attribute too, for viewers that ignore the stylesheet. -->
   <g
      class="small"
      display="none"
      fill="none"
      stroke="#d8bd74"
-     stroke-width="6.5"
+     stroke-width="4.6"
      stroke-linecap="round"
-     stroke-linejoin="round"
-     id="g20">
+     stroke-linejoin="round">
     <path
-       d="M27 21C26 15 23 12 18.5 12C10.5 12 7 21 7 32C7 43 10.5 52 18.5 52C24 52 28 50 31 46"
-       id="path18" />
+       d="M20 20.5C20.6 24.6 29.6 24.6 30 17.6C30.2 12.4 26 9 20.6 9C11 9 4.6 20 4.6 33C4.6 46 11.6 55 20.6 55C27.6 55 32.6 50.4 34.6 44" />
     <path
-       d="M34 52L45 12L57 52"
-       stroke="#2a090d"
-       stroke-width="11"
-       id="path19" />
+       d="M45.2 13L36.6 39C35 44.4 33 49 30 52M38 38.6H53" />
     <path
-       d="M34 52L45 12L57 52M38.5 39H52.5"
-       id="path20" />
+       d="M45.4 11L58.6 54"
+       stroke-width="6" />
   </g>
 </svg>
