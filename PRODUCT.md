@@ -30,7 +30,7 @@ Visitors read on phones and laptops. They download files directly (no email gate
 
 - Site sections: Read Free, Buy, License, Ledger, About, Newsletter.
 - Free digital: $0, EPUB + PDF, share verbatim, no email gate, Internet Archive mirror.
-- Paperback: $24.99 list, $34.99 signed direct. Hardcover: $39.99 list, $49.99 signed gift edition. Prices confirmed final.
+- Paperback: $20 list, $34.99 signed direct, shipping included. Hardcover: $35 list, $49.99 signed gift edition, shipping included. Prices confirmed final.
 - Pay what you want and GlobalGiving give options on /read.
 - Open: book summary text, contact link, policies page, newsletter cadence, file sizes and versions.
 
