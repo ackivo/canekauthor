@@ -52,7 +52,7 @@ export const support = {
 export const printEditions = [
   {
     format: 'Paperback',
-    price: '$24.99',
+    price: '$20',
     signedPrice: '$34.99',
     detail: 'Direct + retail',
     signedNote: '[Shipping / stock]',
@@ -61,7 +61,7 @@ export const printEditions = [
   },
   {
     format: 'Hardcover',
-    price: '$39.99',
+    price: '$35',
     signedPrice: '$49.99',
     detail: 'Gift edition',
     signedNote: '[Gift bundle option]',
@@ -75,7 +75,7 @@ export const editions = [
   ...printEditions.map((e) => ({
     label: e.format,
     price: e.price,
-    lines: ['I’m donating net profits for the first year', `Signed ${e.signedPrice} — gives a little more`],
+    lines: ['I’m donating net profits for the first year', `Signed ${e.signedPrice}, shipping included — gives a little more`],
   })),
 ];
 
