@@ -28,7 +28,7 @@ const steps = [
           sizes="(min-width: 768px) 27rem, (min-width: 640px) 22rem, 16rem"
           loading="eager"
           fetchpriority="high"
-          class="h-auto w-full shadow-[10px_10px_0_0_#d8c6a3]"
+          class="h-auto w-full shadow-[10px_10px_0_0_var(--color-line)]"
         />
       </div>
 
@@ -69,7 +69,7 @@ const steps = [
       <ul class="grid gap-5 sm:grid-cols-3 lg:gap-8">
         {
           editions.map((e) => (
-            <li><a href={e.label === 'Digital (Free)' ? url('/read') : url('/buy/#' + e.label.toLowerCase())} class="block h-full rounded-md border border-line bg-panel px-7 py-7 transition hover:border-rust hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
+            <li><a href={e.label === 'Digital (Free)' ? url('/read') : url('/buy/#' + e.label.toLowerCase())} class="block h-full rounded-md border border-line bg-panel px-7 py-7 transition hover:border-rust hover:shadow-md hover:shadow-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust">
               <p class="label text-rust">{e.label}</p>
               <p class="tabular mt-3 font-serif text-[2.5rem] leading-none font-bold">{e.price}</p>
               <p class="mt-4 leading-relaxed text-muted">
